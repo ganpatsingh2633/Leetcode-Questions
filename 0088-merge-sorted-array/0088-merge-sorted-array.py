@@ -1,12 +1,15 @@
 class Solution:
     def merge(self, nums1: list[int], m: int, nums2: list[int], n: int) -> None:
+        """
+        Do not return anything, modify nums1 in-place instead.
+        """
         i = 0
-        j = 0
+        j = 0 
         arr = []
-        while i < m or j < n :
+        while i < m or j < n:
             if j == n :
                 arr.append(nums1[i])
-                i+=1
+                i += 1
             elif i == m :
                 arr.append(nums2[j])
                 j+=1
@@ -16,5 +19,5 @@ class Solution:
             else :
                 arr.append(nums2[j])
                 j+=1
-        for i in range(n+m):
+        for i in range(len(arr)):
             nums1[i] = arr[i]
