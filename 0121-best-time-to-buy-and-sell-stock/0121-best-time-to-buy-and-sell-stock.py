@@ -1,52 +1,11 @@
 class Solution:
-    def maxProfit(self, prices: List[int]) -> int:
+    def maxProfit(self, prices: list[int]) -> int:
         l = h = prices[0]
-        res = 0
-        for price in prices:
+        max1 = 0
+        for price in prices :
             if price < l:
-                l = price
+                l = h = price
+            elif price > h :
                 h = price
-            elif price > l:
-                h = price
-                res = max(res, h - l)
-        return res
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        # low = high = prices[0]
-        # res = 0
-        # for price in prices :
-        #     if price < low :
-        #         low = price
-        #         high = price
-        #     elif price > high :
-        #         high = price
-        #         res = max(res , high - low)
-        # return res
+                max1 = max(max1 , h - l)
+        return max1
